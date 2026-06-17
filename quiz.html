@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Просто кофейня — Викторина</title>
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body class="page page--quiz">
+  <main class="quiz">
+    <div class="landing__card-wrap">
+      <svg class="landing__card-border" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect class="landing__card-border__rect"/>
+      </svg>
+
+      <div class="quiz__card landing__card">
+        <form id="quiz-form" class="quiz__form" novalidate>
+          <div id="quiz-questions" class="quiz__questions">
+            <p class="quiz__loading">Загрузка вопросов...</p>
+          </div>
+
+          <section id="quiz-register" class="quiz__register">
+            <p class="quiz__section-title">И еще чуть-чуть)</p>
+
+            <label class="quiz__field">
+              <span class="quiz__label">Ваше имя:</span>
+              <input
+                type="text"
+                name="first_name"
+                class="quiz__input"
+                autocomplete="given-name"
+                required
+              >
+            </label>
+
+            <label class="quiz__field">
+              <span class="quiz__label">Номер телефона (по нему вы сможете воспользоваться скидкой):</span>
+              <input
+                type="tel"
+                name="phone"
+                class="quiz__input"
+                placeholder="+7 (999) 123-45-67"
+                autocomplete="tel"
+                required
+              >
+            </label>
+          </section>
+
+          <section id="quiz-results" class="quiz__results hidden" aria-live="polite">
+            <p class="quiz__result-line">Ваш результат: <strong id="quiz-score-text"></strong></p>
+            <p class="quiz__result-line">Ваша скидка: <strong id="quiz-discount-text"></strong></p>
+          </section>
+
+          <p id="quiz-error" class="quiz__error hidden" role="alert"></p>
+
+          <button type="submit" id="quiz-submit" class="landing__btn quiz__btn">
+            Посмотреть результат
+          </button>
+
+          <a href="login.html" id="quiz-next" class="landing__btn quiz__btn hidden">
+            Далее
+          </a>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/config.js"></script>
+  <script src="js/supabase-client.js"></script>
+  <script src="js/pages/quiz.js"></script>
+</body>
+</html>

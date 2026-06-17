@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Просто кофейня — Личный кабинет</title>
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body class="page page--cabinet">
+  <main class="cabinet">
+    <header class="cabinet__header">
+      <img
+        src="images/logo_1.png"
+        alt="Просто кофейня"
+        class="cabinet__logo"
+        width="180"
+        height="180"
+      >
+    </header>
+
+    <div class="cabinet__content">
+      <h1 class="cabinet__greeting">
+        Здравствуйте, <span id="user-name">...</span>!
+      </h1>
+
+      <section class="cabinet__bonuses-wrap" aria-label="Ваши бонусы">
+        <svg class="cabinet__bonuses-border" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect class="cabinet__bonuses-border__rect"/>
+        </svg>
+
+        <div class="cabinet__bonuses">
+          <div class="cabinet__bonuses-head">
+            <p class="cabinet__bonuses-title">Ваши бонусы:</p>
+            <button type="button" class="cabinet__info" id="bonus-info-btn" aria-label="Как копить бонусы">?</button>
+          </div>
+          <p class="cabinet__balance" id="user-balance">—</p>
+          <p class="cabinet__expire" id="bonus-expire"></p>
+        </div>
+      </section>
+
+      <section class="cabinet__streak" aria-label="Серия визитов">
+        <h2 class="cabinet__section-title">Серия визитов</h2>
+        <p class="cabinet__streak-status" id="streak-status">пока не начата</p>
+
+        <div class="cabinet__streak-track">
+          <div class="cabinet__streak-day" id="streak-day-1"></div>
+          <span class="cabinet__streak-plus">+</span>
+          <div class="cabinet__streak-day" id="streak-day-2"></div>
+          <span class="cabinet__streak-plus">+</span>
+          <div class="cabinet__streak-day" id="streak-day-3"></div>
+          <span class="cabinet__streak-eq">=</span>
+          <span class="cabinet__streak-reward">30 бонусов</span>
+        </div>
+      </section>
+
+      <section class="cabinet__offers" aria-label="Особые предложения">
+        <h2 class="cabinet__section-title">Особые предложения:</h2>
+
+        <article class="cabinet__offer-card hidden" id="discount-card">
+          <div class="cabinet__offer-text">
+            <p class="cabinet__offer-title">Кофейная викторина!</p>
+            <p class="cabinet__offer-discount">
+              Ваша скидка <span id="discount-percent">0</span>%
+            </p>
+            <p class="cabinet__offer-hint">
+              Чтобы воспользоваться, назовите свой номер телефона на кассе
+            </p>
+          </div>
+          <img
+            src="images/banner-img.png"
+            alt=""
+            class="cabinet__offer-img"
+            width="100"
+            height="100"
+          >
+        </article>
+
+        <p class="cabinet__offers-empty hidden" id="offers-empty">
+          Пока нет активных предложений
+        </p>
+      </section>
+
+      <p id="cabinet-error" class="quiz__error hidden" role="alert"></p>
+
+      <button type="button" id="logout-btn" class="cabinet__logout landing__btn">
+        Выход
+      </button>
+    </div>
+  </main>
+
+  <div id="bonus-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="bonus-modal-title">
+    <div class="modal__overlay" data-modal-close></div>
+
+    <div class="modal__dialog">
+      <button type="button" class="modal__close" data-modal-close aria-label="Закрыть">×</button>
+
+      <h2 class="modal__title" id="bonus-modal-title">💰 Как копить бонусы в «Просто кофейня»?</h2>
+
+      <div class="modal__body">
+        <section class="modal__block">
+          <p class="modal__item-title">🔹 За прохождение викторины</p>
+          <p class="modal__item-text">+15 бонусов (приветственный подарок)</p>
+        </section>
+
+        <section class="modal__block">
+          <p class="modal__item-title">🔹 За каждую покупку</p>
+          <p class="modal__item-text">+5% от суммы чека бонусами</p>
+          <p class="modal__note">*Бонусы начисляются только при оплате наличными или картой, без использования бонусов</p>
+        </section>
+
+        <section class="modal__block">
+          <p class="modal__item-title">🔹 За 3 визита подряд</p>
+          <p class="modal__item-text">+30 бонусов</p>
+          <p class="modal__note">*Приходите каждый день — и мы наградим вас!</p>
+        </section>
+
+        <section class="modal__block">
+          <p class="modal__item-title">🔹 По акциям и праздникам</p>
+          <p class="modal__item-text">Следите за новостями!</p>
+          <p class="modal__note">*Бонусы начисляются в День рождения и в праздничные дни</p>
+        </section>
+
+        <section class="modal__block modal__block--important">
+          <p class="modal__item-title">⚠️ Важно!</p>
+          <ul class="modal__list">
+            <li>Бонусы действуют 30 дней</li>
+            <li>1 бонус = 1 рубль</li>
+            <li>Нельзя использовать скидку и бонусы одновременно</li>
+          </ul>
+        </section>
+
+        <p class="modal__footer">❓ Остались вопросы? Спросите бариста</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/config.js"></script>
+  <script src="js/supabase-client.js"></script>
+  <script src="js/pages/cabinet.js"></script>
+</body>
+</html>

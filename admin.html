@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Просто кофейня — Администратор</title>
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body class="page page--staff page--admin">
+  <main class="staff admin">
+    <header class="staff__header">
+      <h1 class="staff__title">Администратор</h1>
+      <button type="button" id="staff-logout" class="staff__logout-btn">Выход</button>
+    </header>
+
+    <nav class="admin__tabs" aria-label="Разделы панели">
+      <button type="button" class="admin__tab admin__tab--active" data-tab="users" aria-current="page">
+        Пользователи
+      </button>
+      <button type="button" class="admin__tab" data-tab="transactions">
+        Транзакции
+      </button>
+      <button type="button" class="admin__tab" data-tab="export">
+        Экспорт
+      </button>
+    </nav>
+
+    <section id="panel-users" class="admin__panel">
+      <div class="admin__toolbar">
+        <input
+          type="search"
+          id="user-search"
+          class="admin__search"
+          placeholder="Поиск по имени или телефону"
+          autocomplete="off"
+        >
+        <button type="button" id="users-refresh" class="admin__refresh-btn" title="Обновить список">
+          ↻
+        </button>
+      </div>
+
+      <p id="users-meta" class="admin__meta">Загрузка...</p>
+      <p id="users-error" class="quiz__error hidden" role="alert"></p>
+
+      <div id="users-list" class="admin__users-list" aria-live="polite"></div>
+    </section>
+
+    <section id="panel-transactions" class="admin__panel hidden">
+      <div class="admin__filters">
+        <input
+          type="search"
+          id="tx-user-search"
+          class="admin__search"
+          placeholder="Клиент: имя или телефон"
+          autocomplete="off"
+        >
+
+        <label class="admin__field admin__field--compact">
+          <span class="admin__field-label">Тип операции</span>
+          <select id="tx-type-filter" class="admin__select">
+            <option value="">Все типы</option>
+            <option value="welcome">Приветственные бонусы</option>
+            <option value="cashback">Кешбэк</option>
+            <option value="spend">Списание при заказе</option>
+            <option value="discount">Скидка</option>
+            <option value="streak_bonus">Бонус за визиты</option>
+            <option value="manual_add">Ручное начисление</option>
+            <option value="manual_spend">Ручное списание</option>
+          </select>
+        </label>
+
+        <div class="admin__date-row">
+          <label class="admin__field admin__field--compact">
+            <span class="admin__field-label">С даты</span>
+            <input type="date" id="tx-date-from" class="admin__input">
+          </label>
+          <label class="admin__field admin__field--compact">
+            <span class="admin__field-label">По дату</span>
+            <input type="date" id="tx-date-to" class="admin__input">
+          </label>
+        </div>
+
+        <div class="admin__toolbar">
+          <button type="button" id="tx-apply-filters" class="admin__filter-btn">Применить</button>
+          <button type="button" id="tx-reset-filters" class="admin__filter-btn admin__filter-btn--ghost">Сбросить</button>
+          <button type="button" id="tx-refresh" class="admin__refresh-btn" title="Обновить список">↻</button>
+        </div>
+      </div>
+
+      <p id="tx-meta" class="admin__meta">Откройте вкладку для загрузки</p>
+      <p id="tx-error" class="quiz__error hidden" role="alert"></p>
+
+      <div id="tx-list" class="admin__tx-list" aria-live="polite"></div>
+    </section>
+
+    <section id="panel-export" class="admin__panel hidden">
+      <p class="admin__export-intro">
+        Выгрузка данных в CSV для Excel или отчёта по практике. Разделитель — точка с запятой.
+      </p>
+
+      <button type="button" id="export-users-btn" class="admin__export-btn">
+        Скачать пользователей
+      </button>
+      <button type="button" id="export-tx-btn" class="admin__export-btn admin__export-btn--secondary">
+        Скачать транзакции
+      </button>
+
+      <p id="export-meta" class="admin__meta"></p>
+      <p id="export-error" class="quiz__error hidden" role="alert"></p>
+    </section>
+  </main>
+
+  <div id="user-modal" class="admin__modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-user-name">
+    <div class="admin__modal-backdrop" data-close-modal></div>
+
+    <div class="admin__modal-card">
+      <button type="button" class="admin__modal-close" data-close-modal aria-label="Закрыть">×</button>
+
+      <h2 id="modal-user-name" class="admin__modal-title"></h2>
+
+      <dl class="admin__details">
+        <div class="admin__detail-row">
+          <dt>Телефон</dt>
+          <dd id="modal-user-phone"></dd>
+        </div>
+        <div class="admin__detail-row">
+          <dt>Бонусы</dt>
+          <dd><strong id="modal-user-balance">0</strong></dd>
+        </div>
+        <div class="admin__detail-row">
+          <dt>Регистрация</dt>
+          <dd id="modal-user-created"></dd>
+        </div>
+        <div class="admin__detail-row">
+          <dt>Последний визит</dt>
+          <dd id="modal-user-visit"></dd>
+        </div>
+        <div class="admin__detail-row">
+          <dt>Скидка</dt>
+          <dd id="modal-user-discount"></dd>
+        </div>
+      </dl>
+
+      <form id="bonus-form" class="admin__bonus-form">
+        <h3 class="admin__bonus-title">Ручная корректировка бонусов</h3>
+
+        <div class="admin__bonus-actions" role="radiogroup" aria-label="Тип операции">
+          <label class="admin__radio">
+            <input type="radio" name="bonus-action" value="add" checked>
+            Начислить
+          </label>
+          <label class="admin__radio">
+            <input type="radio" name="bonus-action" value="spend">
+            Списать
+          </label>
+        </div>
+
+        <label class="admin__field">
+          <span class="admin__field-label">Количество бонусов</span>
+          <input
+            type="number"
+            id="bonus-amount"
+            class="admin__input"
+            min="1"
+            step="1"
+            inputmode="numeric"
+            required
+          >
+        </label>
+
+        <label class="admin__field">
+          <span class="admin__field-label">Причина</span>
+          <textarea
+            id="bonus-reason"
+            class="admin__textarea"
+            rows="2"
+            placeholder="Например: компенсация ошибки"
+            required
+          ></textarea>
+        </label>
+
+        <p id="bonus-error" class="quiz__error hidden" role="alert"></p>
+
+        <button type="submit" class="admin__submit-btn">Применить</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/config.js"></script>
+  <script src="js/supabase-client.js"></script>
+  <script src="js/user-update.js"></script>
+  <script src="js/auth-staff.js"></script>
+  <script src="js/pages/admin.js"></script>
+</body>
+</html>

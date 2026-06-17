@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Просто кофейня — Оформление заказа</title>
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body class="page page--barista">
+  <header class="barista__header">
+    <img
+      src="images/logo_2.png"
+      alt="Просто кофейня"
+      class="barista__logo"
+      width="200"
+      height="48"
+    >
+  </header>
+
+  <main class="barista__main">
+    <button type="button" id="back-btn" class="barista__back">&lt; назад</button>
+
+    <h1 class="barista__order-title">Оформление заказа</h1>
+
+    <p id="discount-notice" class="barista__discount-notice hidden"></p>
+
+    <form id="order-form" class="barista__order-form">
+      <label class="barista__order-field">
+        <span class="barista__order-label">Сумма заказа:</span>
+        <input
+          type="number"
+          id="order-sum"
+          class="barista__order-input"
+          min="0"
+          step="1"
+          inputmode="numeric"
+          required
+        >
+      </label>
+
+      <label class="barista__order-field">
+        <span class="barista__order-label">
+          Списать бонусов:
+          <span class="barista__order-hint" id="bonus-available">доступно 0</span>
+        </span>
+        <div class="barista__bonus-row">
+          <input
+            type="number"
+            id="bonus-spend"
+            class="barista__bonus-input"
+            min="0"
+            step="1"
+            inputmode="numeric"
+            placeholder="0"
+          >
+          <button type="button" id="spend-all-btn" class="barista__spend-all">Списать все</button>
+        </div>
+      </label>
+
+      <p class="barista__order-total">
+        ИТОГ К ОПЛАТЕ: <strong id="total-to-pay">0</strong>р
+      </p>
+
+      <p class="barista__order-cashback">
+        Будет начислено бонусов: <span id="cashback-amount">0</span>
+      </p>
+
+      <p id="order-error" class="quiz__error hidden" role="alert"></p>
+
+      <button type="submit" class="barista__btn barista__save-btn">СОХРАНИТЬ</button>
+    </form>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/config.js"></script>
+  <script src="js/supabase-client.js"></script>
+  <script src="js/user-update.js"></script>
+  <script src="js/auth-staff.js"></script>
+  <script src="js/pages/barista-order.js"></script>
+</body>
+</html>

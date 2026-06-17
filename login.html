@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Просто кофейня — Вход</title>
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body class="page page--login">
+  <main class="login">
+    <header class="login__header">
+      <img
+        src="images/logo_1.png"
+        alt="Просто кофейня"
+        class="login__logo"
+        width="180"
+        height="180"
+      >
+    </header>
+
+    <div class="landing__card-wrap">
+      <svg class="landing__card-border" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect class="landing__card-border__rect"/>
+      </svg>
+
+      <section class="login__card landing__card">
+        <form id="login-form" class="login__form">
+          <label class="quiz__field">
+            <span class="quiz__label">Ваше имя:</span>
+            <input
+              type="text"
+              name="name"
+              class="quiz__input"
+              autocomplete="given-name"
+              required
+            >
+          </label>
+
+          <label class="quiz__field">
+            <span class="quiz__label">Номер телефона:</span>
+            <input
+              type="tel"
+              name="phone"
+              class="quiz__input"
+              placeholder="+7 (999) 123-45-67"
+              autocomplete="tel"
+              required
+            >
+          </label>
+
+          <p id="login-error" class="quiz__error hidden" role="alert"></p>
+
+          <button type="submit" class="landing__btn login__btn">Войти</button>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/config.js"></script>
+  <script src="js/supabase-client.js"></script>
+  <script src="js/pages/login.js"></script>
+</body>
+</html>

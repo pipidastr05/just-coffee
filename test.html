@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Тест Supabase</title>
+</head>
+<body>
+  <h1>Тест подключения</h1>
+  <button id="btn-test">Создать тестового пользователя</button>
+  <button id="btn-read">Прочитать пользователей</button>
+  <pre id="output"></pre>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/config.js"></script>
+  <script>
+   const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+const output = document.getElementById('output');
+
+document.getElementById('btn-test').onclick = async () => {
+  const { data, error } = await db.from('users').insert({
+    phone: '+7900' + Math.floor(Math.random() * 10000000),
+    name: 'Тест',
+    balance: 15
+  }).select();
+  output.textContent = error ? 'Ошибка: ' + error.message : JSON.stringify(data, null, 2);
+};
+
+document.getElementById('btn-read').onclick = async () => {
+  const { data, error } = await db.from('users').select('*');
+  output.textContent = error ? 'Ошибка: ' + error.message : JSON.stringify(data, null, 2);
+};
+  </script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Просто кофейня — Бариста</title>
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body class="page page--barista">
+  <header class="barista__header">
+    <img
+      src="images/logo_2.png"
+      alt="Просто кофейня"
+      class="barista__logo"
+      width="200"
+      height="48"
+    >
+  </header>
+
+  <main class="barista__main">
+    <div id="search-view">
+      <form id="barista-search-form" class="barista__search">
+        <h1 class="barista__search-title">Поиск клиента:</h1>
+
+        <div class="barista__phone-field">
+          <span class="barista__phone-prefix" aria-hidden="true">+7</span>
+          <input
+            type="tel"
+            id="phone-input"
+            class="barista__phone-input"
+            inputmode="numeric"
+            autocomplete="tel"
+            placeholder="999 123 45 67"
+            maxlength="15"
+            required
+          >
+        </div>
+
+        <p id="barista-error" class="quiz__error hidden" role="alert"></p>
+
+        <button type="submit" class="barista__btn">Поиск</button>
+      </form>
+    </div>
+
+    <div id="client-view" class="barista__client-view hidden">
+      <button type="button" id="back-btn" class="barista__back">&lt; назад</button>
+
+      <section class="barista__client" aria-live="polite">
+        <p class="barista__client-line">
+          <span class="barista__emoji" aria-hidden="true">👤</span>
+          <span id="client-name"></span>
+        </p>
+
+        <p class="barista__client-line">
+          <span class="barista__emoji" aria-hidden="true">📱</span>
+          <span id="client-phone"></span>
+        </p>
+
+        <p class="barista__bonuses-line">
+          Бонусы: <strong id="client-balance">0</strong>
+        </p>
+
+        <p class="barista__meta-line" id="client-expire"></p>
+
+        <p class="barista__meta-line">
+          <span class="barista__emoji" aria-hidden="true">🔥</span>
+          Визиты подряд: <span id="client-streak">0 дней</span>
+        </p>
+
+        <div id="discount-block" class="barista__discount-card hidden">
+          <p class="barista__discount-label">
+            Скидка за викторину: <span id="client-discount-percent">0</span>%
+          </p>
+          <button type="button" id="apply-discount-btn" class="barista__discount-btn">
+            Использовать
+          </button>
+        </div>
+
+        <p id="client-action-error" class="quiz__error hidden" role="alert"></p>
+
+        <button type="button" id="order-btn" class="barista__btn barista__order-btn">
+          Оформление заказа
+        </button>
+      </section>
+    </div>
+
+    <button type="button" id="staff-logout" class="barista__logout">Выход</button>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/config.js"></script>
+  <script src="js/supabase-client.js"></script>
+  <script src="js/user-update.js"></script>
+  <script src="js/auth-staff.js"></script>
+  <script src="js/pages/barista.js"></script>
+</body>
+</html>

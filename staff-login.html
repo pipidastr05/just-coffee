@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Просто кофейня — Вход для сотрудников</title>
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body class="page page--login">
+  <main class="login">
+    <header class="login__header">
+      <img
+        src="images/logo_1.png"
+        alt="Просто кофейня"
+        class="login__logo"
+        width="180"
+        height="180"
+      >
+    </header>
+
+    <div class="landing__card-wrap">
+      <svg class="landing__card-border" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect class="landing__card-border__rect"/>
+      </svg>
+
+      <section class="login__card landing__card">
+        <form id="staff-login-form" class="login__form">
+          <label class="quiz__field">
+            <span class="quiz__label">Введите код</span>
+            <input
+              type="password"
+              name="code"
+              class="quiz__input"
+              autocomplete="off"
+              inputmode="numeric"
+              required
+            >
+          </label>
+
+          <p id="staff-login-error" class="quiz__error hidden" role="alert"></p>
+
+          <button type="submit" class="landing__btn login__btn">Войти</button>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/pages/staff-login.js"></script>
+</body>
+</html>
