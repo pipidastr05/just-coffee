@@ -1,5 +1,9 @@
 const MAX_DISCOUNT_PERCENT = 20;
 const QUIZ_QUESTION_COUNT = 10;
+const QUIZ_CACHE_KEY = 'justcoffee_quiz_questions';
+const QUIZ_CACHE_TTL_MS = 60 * 60 * 1000;
+const QUIZ_SELECT_FIELDS =
+  'id, question_text, options, correct_index, fact_text, correct_comment, wrong_comment, sort_order';
 
 const questionsContainer = document.getElementById('quiz-questions');
 const quizForm = document.getElementById('quiz-form');
@@ -206,30 +210,71 @@ async function loadQuestions() {
     return;
   }
 
+  const cached = readQuizCache();
+  if (cached) {
+    showQuestionsFromPool(cached);
+  }
+
   const { data, error } = await db
     .from('quiz_questions')
-    .select('*')
+    .select(QUIZ_SELECT_FIELDS)
     .order('sort_order', { ascending: true });
 
   if (error) {
-    questionsContainer.innerHTML = '';
-    showError('Не удалось загрузить вопросы: ' + getFetchErrorMessage(error.message));
-    submitButton.disabled = true;
+    if (!cached) {
+      questionsContainer.innerHTML = '';
+      showError('Не удалось загрузить вопросы: ' + getFetchErrorMessage(error.message));
+      submitButton.disabled = true;
+    }
     return;
   }
 
   if (!data || data.length === 0) {
-    questionsContainer.innerHTML =
-      '<p class="quiz__loading">Вопросы не найдены. Добавьте их в Supabase.</p>';
-    submitButton.disabled = true;
+    if (!cached) {
+      questionsContainer.innerHTML =
+        '<p class="quiz__loading">Вопросы не найдены. Добавьте их в Supabase.</p>';
+      submitButton.disabled = true;
+    }
     return;
   }
 
-  const allQuestions = data.map((item) => ({
+  writeQuizCache(data);
+
+  if (!cached) {
+    showQuestionsFromPool(normalizeQuestions(data));
+  }
+}
+
+function normalizeQuestions(data) {
+  return data.map((item) => ({
     ...item,
     options: Array.isArray(item.options) ? item.options : JSON.parse(item.options),
   }));
+}
 
+function readQuizCache() {
+  try {
+    const raw = sessionStorage.getItem(QUIZ_CACHE_KEY);
+    if (!raw) {
+      return null;
+    }
+
+    const parsed = JSON.parse(raw);
+    if (Date.now() - parsed.ts > QUIZ_CACHE_TTL_MS) {
+      return null;
+    }
+
+    return normalizeQuestions(parsed.data);
+  } catch {
+    return null;
+  }
+}
+
+function writeQuizCache(data) {
+  sessionStorage.setItem(QUIZ_CACHE_KEY, JSON.stringify({ ts: Date.now(), data }));
+}
+
+function showQuestionsFromPool(allQuestions) {
   if (allQuestions.length < QUIZ_QUESTION_COUNT) {
     questionsContainer.innerHTML =
       `<p class="quiz__loading">В базе ${allQuestions.length} вопросов. Нужно минимум ${QUIZ_QUESTION_COUNT}.</p>`;
@@ -239,6 +284,7 @@ async function loadQuestions() {
 
   questions = pickRandomQuestions(allQuestions, QUIZ_QUESTION_COUNT);
   renderQuestions();
+  submitButton.disabled = false;
 }
 
 async function recordWelcomeTransaction(phone, amount) {
