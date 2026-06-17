@@ -3,7 +3,7 @@ async function updateUserOrThrow(userId, fields) {
     .from('users')
     .update(fields)
     .eq('id', userId)
-    .select('id, name, balance, discount_active, discount_percent, streak_count, last_visit_date');
+    .select('*');
 
   if (error) {
     if (error.code === 'PGRST116' || error.message.includes('0 rows')) {

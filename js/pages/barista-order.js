@@ -180,7 +180,19 @@ async function saveOrder(event) {
   saveBtn.textContent = 'Сохранение...';
 
   try {
-    const freshUser = applyBaristaDiscountFlag({ ...client });
+    const { data: freshUser, error: fetchError } = await db
+      .from('users')
+      .select('id, balance, discount_active, discount_percent, streak_count, last_visit_date')
+      .eq('id', client.id)
+      .single();
+
+    if (fetchError || !freshUser) {
+      throw new Error('Не удалось загрузить данные клиента.');
+    }
+
+    client = applyBaristaDiscountFlag(freshUser);
+    updateBonusControls();
+    recalculate();
 
     const hadDiscount = isDiscountMode();
     const discountPercentUsed = hadDiscount ? Number(client.discount_percent) || 0 : 0;

@@ -67,11 +67,6 @@ async function loadCabinet() {
     return;
   }
 
-  const cachedName = localStorage.getItem('userName');
-  if (cachedName) {
-    userNameEl.textContent = cachedName;
-  }
-
   const { data, error } = await db
     .from('users')
     .select('name, balance, discount_percent, streak_count')
